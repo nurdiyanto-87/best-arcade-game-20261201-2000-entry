@@ -14,7 +14,7 @@ export const SCREEN_OVER = 'over';
 
 const LIFE_SIZE = 22;
 const LIFE_GAP = 8;
-const PANEL = { width: 640, top: 96, line: 34, bottom: 64 };
+const PANEL = { width: 700, top: 116, line: 32, bottom: 60 };
 
 function text(context, value, x, y, size, color, align) {
   context.font = `${size}px ${FONT}`;
@@ -247,7 +247,7 @@ export function createRenderer(canvas) {
     context.lineWidth = 2;
     context.strokeRect(x, y, PANEL.width, height);
     context.textBaseline = 'alphabetic';
-    text(context, title, FIELD.width / 2, y + 78, 48, PALETTE.text, 'center');
+    text(context, title, FIELD.width / 2, y + 72, 46, PALETTE.text, 'center');
     for (let index = 0; index < lines.length; index += 1) {
       text(context, lines[index], FIELD.width / 2, y + PANEL.top + index * PANEL.line, 22, PALETTE.muted, 'center');
     }
@@ -255,9 +255,11 @@ export function createRenderer(canvas) {
   }
 
   const TITLE_LINES = [
-    'Pilot a light-ship through the void. Catch prisms,',
-    'dodge the spiked mines — a near miss pays, a hit costs a ship.',
-    'Steer with WASD / arrows or the mouse. Dash with Space or click.',
+    'Pilot a light-ship through the void.',
+    'Catch prisms, dodge the spiked mines.',
+    'A near miss pays — a hit costs a ship.',
+    'Steer with WASD / arrows or the mouse.',
+    'Dash with Space or click.',
     '',
   ];
   const PAUSED_LINES = ['The void waits for you.'];
@@ -273,7 +275,7 @@ export function createRenderer(canvas) {
     drawHud(state);
     drawBanner(banner);
     if (screen === SCREEN_TITLE) {
-      TITLE_LINES[3] = best > 0 ? `Best run: ${best}` : 'Your first drift awaits.';
+      TITLE_LINES[5] = best > 0 ? `Best run: ${best}` : 'Your first drift awaits.';
       drawPanel('LUMEN DRIFT', TITLE_LINES, 'Press Space or click to launch');
       return;
     }
